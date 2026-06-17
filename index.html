@@ -1,0 +1,1239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zubeg Ideal Tech Hub | School Management System for Nigerian Schools</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;family=Playfair+Display:wght@700&amp;display=swap');
+        
+        :root {
+            --primary-blue: #0A2540;
+            --deep-black: #0D1117;
+            --accent-gold: #F4A261;
+            --success-green: #10B981;
+        }
+        
+        body {
+            font-family: 'Inter', system_ui, sans-serif;
+        }
+        
+        .heading-serif {
+            font-family: 'Playfair Display', Georgia, serif;
+            font-weight: 700;
+            line-height: 1.1;
+        }
+
+        .section-header {
+            font-size: 2.75rem;
+            line-height: 1.05;
+            font-weight: 800;
+            letter-spacing: -0.025em;
+        }
+
+        .nav-active {
+            color: #F4A261;
+            font-weight: 600;
+        }
+
+        .pain-card {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .pain-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
+        }
+
+        .benefit-card {
+            transition: all 0.4s cubic-bezier(0.4, 0.0, 0.2, 1);
+        }
+
+        .benefit-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 25px 50px -12px rgb(0 0 0 / 0.25);
+        }
+
+        .nav {
+            transition: all 0.3s ease;
+        }
+
+        .scroll-animate {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.7s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+        
+        .scroll-animate.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .stagger-1 { transition-delay: 80ms; }
+        .stagger-2 { transition-delay: 160ms; }
+        .stagger-3 { transition-delay: 240ms; }
+        .stagger-4 { transition-delay: 320ms; }
+
+        .stat-number {
+            font-variant-numeric: tabular-nums;
+        }
+
+        .premium-shadow {
+            box-shadow: 0 25px 50px -12px rgb(0 0 0 / 0.4);
+        }
+
+        .cta-button {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 10px 10px -5px rgb(0 0 0 / 0.1);
+        }
+
+        .cta-button::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 60%;
+            height: 300%;
+            background: linear-gradient(
+                to right,
+                transparent 20%,
+                rgba(255,255,255,0.3) 50%,
+                transparent 80%
+            );
+            transform: skewX(-25deg);
+            animation: shimmer 2.5s infinite;
+        }
+
+        @keyframes shimmer {
+            100% {
+                transform: skewX(-25deg) translateX(400%);
+            }
+        }
+
+        .warning-bar {
+            background: linear-gradient(to right, #B45309, #D97706);
+        }
+
+        .metric {
+            transition: transform 0.3s ease;
+        }
+
+        .nav-scrolled {
+            background: rgba(13, 17, 23, 0.95);
+            backdrop-filter: blur(20px);
+        }
+
+        .modern-grid {
+            background-image: 
+                linear-gradient(rgba(10, 37, 64, 0.04) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(10, 37, 64, 0.04) 1px, transparent 1px);
+            background-size: 60px 60px;
+        }
+
+        .logartis-style {
+            font-feature-settings: "ss02";
+        }
+
+        .section-divider {
+            height: 1px;
+            background: linear-gradient(to right, transparent, #334155, transparent);
+        }
+
+        .faq-question {
+            transition: all 0.3s ease;
+        }
+
+        .testimonial-card {
+            transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        .hero-bg {
+            background: linear-gradient(135deg, #0A2540 0%, #0D1117 100%);
+        }
+
+        .navy-blue {
+            color: #0A2540;
+        }
+
+        .deep-blue-bg {
+            background-color: #0A2540;
+        }
+    </style>
+</head>
+<body class="bg-[#0D1117] text-white overflow-x-hidden">
+    <!-- HEADER / WARNING BAR -->
+    <div class="warning-bar text-white py-2.5 px-4 text-center text-sm font-semibold tracking-wide shadow-lg z-50 relative">
+        <div class="max-w-screen-xl mx-auto flex items-center justify-center gap-x-3">
+            <div class="flex items-center gap-x-2">
+                <i class="fas fa-exclamation-triangle text-yellow-300"></i>
+                <span class="font-bold">WARNING:</span> 
+                <span>Early Adopter Pricing Closes in <span id="slots-remaining">17</span> Slots — Only <span class="font-bold text-yellow-200">23</span> Remaining</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- NAV -->
+    <nav id="navbar" class="bg-[#0D1117] border-b border-slate-800 sticky top-0 z-50">
+        <div class="max-w-screen-xl mx-auto">
+            <div class="px-6 py-5 flex items-center justify-between">
+                <div class="flex items-center gap-x-3">
+                    <div class="flex items-center gap-x-3">
+                        <div class="w-11 h-11 bg-[#0A2540] rounded-2xl flex items-center justify-center">
+                            <span class="text-white font-black text-3xl tracking-tighter">Z</span>
+                        </div>
+                        <div>
+                            <span class="font-black text-3xl tracking-tighter">Zubeg</span>
+                            <span class="font-semibold text-[#F4A261]">Ideal</span>
+                        </div>
+                    </div>
+                    <div class="hidden md:block px-3 py-1 bg-white/10 rounded-full text-xs font-semibold tracking-[1px]">TECH HUB</div>
+                </div>
+
+                <div class="hidden md:flex items-center gap-x-8 text-sm font-medium">
+                    <a href="#pains" class="hover:text-[#F4A261] transition-colors">The Problem</a>
+                    <a href="#discovery" class="hover:text-[#F4A261] transition-colors">The Discovery</a>
+                    <a href="#benefits" class="hover:text-[#F4A261] transition-colors">Benefits</a>
+                    <a href="#pricing" class="hover:text-[#F4A261] transition-colors">Pricing</a>
+                    <a href="#testimonials" class="hover:text-[#F4A261] transition-colors">Stories</a>
+                </div>
+
+                <div class="flex items-center gap-x-3">
+                    <a href="https://wa.me/2349051756261?text=Hello%20Zubeg%20Team,%20I%27m%20a%20school%20owner%20interested%20in%20the%20early%20adopter%20offer." 
+                       target="_blank"
+                       class="hidden md:flex items-center px-5 py-2.5 text-sm font-semibold border border-white/30 hover:bg-white/10 rounded-3xl transition-all">
+                        <i class="fab fa-whatsapp mr-2"></i>
+                        <span>Chat Now</span>
+                    </a>
+                    <a href="#video" 
+                       class="flex items-center px-6 py-2.5 text-sm font-bold bg-[#F4A261] hover:bg-[#E89A4E] active:bg-[#D88C3A] transition-all text-[#0D1117] rounded-3xl shadow-inner">
+                        <i class="fas fa-play mr-2"></i>
+                        <span class="font-extrabold">Watch Demo</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <section class="hero-bg pt-16 pb-20 px-6 relative">
+        <div class="max-w-screen-xl mx-auto">
+            <div class="max-w-4xl mx-auto text-center">
+                <!-- Trust Badges -->
+                <div class="flex flex-wrap justify-center gap-x-5 gap-y-2 mb-8">
+                    <div class="inline-flex items-center px-4 py-1.5 rounded-3xl bg-white/10 border border-white/20 text-xs font-medium tracking-wider">
+                        <i class="fas fa-check-circle text-emerald-400 mr-2"></i> 
+                        <span>Trusted by <span class="font-bold">300+</span> Nigerian Schools</span>
+                    </div>
+                    <div class="inline-flex items-center px-4 py-1.5 rounded-3xl bg-white/10 border border-white/20 text-xs font-medium tracking-wider">
+                        <i class="fas fa-mobile-alt text-emerald-400 mr-2"></i> 
+                        <span>Works on Any Phone</span>
+                    </div>
+                    <div class="inline-flex items-center px-4 py-1.5 rounded-3xl bg-white/10 border border-white/20 text-xs font-medium tracking-wider">
+                        <i class="fas fa-clock text-emerald-400 mr-2"></i> 
+                        <span>Setup in 48 Hours</span>
+                    </div>
+                </div>
+
+                <h1 class="text-5xl md:text-6xl lg:text-7xl leading-[1.05] font-extrabold tracking-tighter mb-6">
+                    The Secret System That <span class="text-[#F4A261]">300+ Nigerian Schools</span><br>
+                    Are Using to Get More Students,<br>
+                    Collect More Fees &amp; Run Their School<br>
+                    From Their Phone
+                </h1>
+                
+                <p class="max-w-2xl mx-auto text-xl text-slate-300 mb-9">
+                    While your competitors are still drowning in paperwork, smart school owners are growing faster — 
+                    with one simple dashboard that handles everything.
+                </p>
+
+                <div class="flex flex-col sm:flex-row items-center justify-center gap-4 mb-8">
+                    <a href="#video" 
+                       class="group flex items-center justify-center gap-x-3 px-9 py-[17px] text-lg font-extrabold bg-white text-[#0D1117] hover:bg-[#F4A261] hover:text-[#0D1117] transition-all rounded-3xl shadow-2xl w-full sm:w-auto">
+                        <i class="fas fa-play text-xl group-hover:scale-110 transition-transform"></i>
+                        <span>WATCH THE FREE DEMO</span>
+                    </a>
+                    
+                    <a href="https://wa.me/2349051756261?text=Hi%20Zubeg,%20I%20want%20to%20secure%20my%20early%20adopter%20slot%20for%20Zubeg%20SchoolOS" 
+                       target="_blank"
+                       class="group flex items-center justify-center gap-x-3 px-9 py-[17px] text-lg font-extrabold border-2 border-white/70 hover:bg-white/10 transition-all rounded-3xl w-full sm:w-auto">
+                        <i class="fab fa-whatsapp text-xl"></i>
+                        <span>CHAT ON WHATSAPP</span>
+                    </a>
+                </div>
+
+                <div class="text-sm text-center text-slate-400">
+                    Join <span class="font-semibold text-white">300+</span> school owners who already made the switch.<br class="hidden md:block"> 
+                    No commitment required. 100% risk-free.
+                </div>
+            </div>
+        </div>
+        
+        <!-- Floating Trust Bar -->
+        <div class="max-w-screen-xl mx-auto mt-12 px-6">
+            <div class="flex flex-wrap items-center justify-center gap-x-9 gap-y-4 text-sm border-t border-white/10 pt-8">
+                <div class="flex items-center text-emerald-400">
+                    <i class="fas fa-shield-alt mr-2"></i>
+                    <span class="font-semibold">No Tech Skills Needed</span>
+                </div>
+                <div class="flex items-center text-emerald-400">
+                    <i class="fas fa-globe mr-2"></i>
+                    <span class="font-semibold">Professional Website Included</span>
+                </div>
+                <div class="flex items-center text-emerald-400">
+                    <i class="fas fa-sync mr-2"></i>
+                    <span class="font-semibold">Full Setup &amp; Training</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 2: PAIN POINTS -->
+    <section id="pains" class="max-w-screen-xl mx-auto px-6 pt-20 pb-16">
+        <div class="max-w-3xl mx-auto text-center mb-12">
+            <div class="inline-block px-4 py-1.5 text-xs font-semibold bg-red-900/30 text-red-400 rounded-full mb-4 tracking-[1.5px]">THE REALITY CHECK</div>
+            <h2 class="section-header text-4xl md:text-5xl tracking-tighter">
+                If Any of These Sound Like Your School,<br>
+                <span class="text-red-400">You Need to Read Every Word</span> on This Page…
+            </h2>
+        </div>
+
+        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-5 max-w-[1200px] mx-auto">
+            <!-- Pain Cards -->
+            <div class="pain-card bg-[#111827] border border-slate-800 p-7 rounded-3xl scroll-animate">
+                <div class="flex items-start gap-4">
+                    <div class="w-11 h-11 flex-shrink-0 bg-red-900/30 text-red-400 flex items-center justify-center rounded-2xl text-3xl">😤</div>
+                    <div>
+                        <h4 class="font-bold text-xl mb-3 tracking-tight">Students choosing competitors</h4>
+                        <p class="text-slate-300 leading-relaxed">Their building isn't better. Teachers aren't more qualified. But parents prefer them anyway. It hurts.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="pain-card bg-[#111827] border border-slate-800 p-7 rounded-3xl scroll-animate">
+                <div class="flex items-start gap-4">
+                    <div class="w-11 h-11 flex-shrink-0 bg-red-900/30 text-red-400 flex items-center justify-center rounded-2xl text-3xl">😤</div>
+                    <div>
+                        <h4 class="font-bold text-xl mb-3 tracking-tight">Drowning in paperwork</h4>
+                        <p class="text-slate-300 leading-relaxed">Administration is painfully slow. Teachers spend more time on admin than teaching. Everything takes forever.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="pain-card bg-[#111827] border border-slate-800 p-7 rounded-3xl scroll-animate">
+                <div class="flex items-start gap-4">
+                    <div class="w-11 h-11 flex-shrink-0 bg-red-900/30 text-red-400 flex items-center justify-center rounded-2xl text-3xl">😤</div>
+                    <div>
+                        <h4 class="font-bold text-xl mb-3 tracking-tight">Attendance is a guessing game</h4>
+                        <p class="text-slate-300 leading-relaxed">Paper registers get lost, damaged, or manipulated. No real data on who shows up.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="pain-card bg-[#111827] border border-slate-800 p-7 rounded-3xl scroll-animate">
+                <div class="flex items-start gap-4">
+                    <div class="w-11 h-11 flex-shrink-0 bg-red-900/30 text-red-400 flex items-center justify-center rounded-2xl text-3xl">😤</div>
+                    <div>
+                        <h4 class="font-bold text-xl mb-3 tracking-tight">Results take weeks</h4>
+                        <p class="text-slate-300 leading-relaxed">Teachers calculating with calculators. Printing hundreds of slips. Parents frustrated and angry by the time results arrive.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="pain-card bg-[#111827] border border-slate-800 p-7 rounded-3xl scroll-animate">
+                <div class="flex items-start gap-4">
+                    <div class="w-11 h-11 flex-shrink-0 bg-red-900/30 text-red-400 flex items-center justify-center rounded-2xl text-3xl">😤</div>
+                    <div>
+                        <h4 class="font-bold text-xl mb-3 tracking-tight">Parents feel disconnected</h4>
+                        <p class="text-slate-300 leading-relaxed">They only hear from you when you want money. No updates, no engagement, no relationship.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="pain-card bg-[#111827] border border-slate-800 p-7 rounded-3xl scroll-animate">
+                <div class="flex items-start gap-4">
+                    <div class="w-11 h-11 flex-shrink-0 bg-red-900/30 text-red-400 flex items-center justify-center rounded-2xl text-3xl">😤</div>
+                    <div>
+                        <h4 class="font-bold text-xl mb-3 tracking-tight">School fees collection nightmare</h4>
+                        <p class="text-slate-300 leading-relaxed">Chasing parents with calls and texts. Late payments. Cash flow suffering. Some never pay.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="pain-card bg-[#111827] border border-slate-800 p-7 rounded-3xl scroll-animate">
+                <div class="flex items-start gap-4">
+                    <div class="w-11 h-11 flex-shrink-0 bg-red-900/30 text-red-400 flex items-center justify-center rounded-2xl text-3xl">😤</div>
+                    <div>
+                        <h4 class="font-bold text-xl mb-3 tracking-tight">No online presence</h4>
+                        <p class="text-slate-300 leading-relaxed">No website. No online admissions. In 2025, if you're not online, you're invisible to new parents.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="pain-card bg-[#111827] border border-slate-800 p-7 rounded-3xl scroll-animate">
+                <div class="flex items-start gap-4">
+                    <div class="w-11 h-11 flex-shrink-0 bg-red-900/30 text-red-400 flex items-center justify-center rounded-2xl text-3xl">😤</div>
+                    <div>
+                        <h4 class="font-bold text-xl mb-3 tracking-tight">You're exhausted</h4>
+                        <p class="text-slate-300 leading-relaxed">Running a school shouldn't feel like punishment. Manual tasks steal your time, energy, and joy every single day.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="mt-12 max-w-2xl mx-auto bg-[#111827] border border-red-900/40 p-8 rounded-3xl text-center">
+            <p class="font-semibold text-xl text-red-300">Every term you continue like this, you are losing students, losing money, and falling further behind.</p>
+            <p class="mt-4 text-slate-400">The good news? There is a solution. And you're about to discover it.</p>
+            <div class="mt-6">
+                <a href="#discovery" class="inline-flex items-center text-sm font-bold px-6 py-3 rounded-3xl border border-red-300/40 hover:bg-red-900/20 transition-colors">
+                    SCROLL TO SEE THE SOLUTION <i class="fas fa-arrow-down ml-3"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 3: THE BIG DISCOVERY -->
+    <section id="discovery" class="bg-[#0A2540] py-20 px-6">
+        <div class="max-w-screen-xl mx-auto">
+            <div class="max-w-3xl mx-auto text-center mb-12">
+                <div class="inline-block px-5 py-1 text-xs font-semibold tracking-[2px] bg-white/10 text-white/70 rounded-full mb-4">THE QUIET REVOLUTION</div>
+                <h2 class="section-header text-4xl md:text-5xl text-white tracking-tighter">
+                    Something Is Quietly Happening in Nigerian Schools…
+                </h2>
+                <p class="mt-4 text-xl text-white/70">Most school owners have no idea.</p>
+            </div>
+
+            <div class="max-w-4xl mx-auto">
+                <div class="bg-white/5 backdrop-blur-xl border border-white/10 p-9 md:p-12 rounded-3xl">
+                    <p class="text-xl text-white/90">While you're reading this, a small but growing number of school owners across Nigeria — in Lagos, Abuja, Port Harcourt, Ibadan, Enugu, Kaduna, and beyond — have made a single decision that transformed everything about how they run their school.</p>
+                    
+                    <div class="my-9 flex items-center justify-center">
+                        <div class="px-7 py-3 bg-white/10 rounded-3xl text-sm font-bold tracking-wider">THEY DIDN'T</div>
+                    </div>
+                    
+                    <div class="grid grid-cols-2 md:grid-cols-3 gap-x-6 gap-y-4 text-sm mb-10">
+                        <div class="flex items-center gap-3"><i class="fas fa-times text-red-400"></i> <span>Build new classrooms</span></div>
+                        <div class="flex items-center gap-3"><i class="fas fa-times text-red-400"></i> <span>Hire expensive IT staff</span></div>
+                        <div class="flex items-center gap-3"><i class="fas fa-times text-red-400"></i> <span>Buy costly equipment</span></div>
+                        <div class="flex items-center gap-3"><i class="fas fa-times text-red-400"></i> <span>Go for any MBA program</span></div>
+                        <div class="flex items-center gap-3"><i class="fas fa-times text-red-400"></i> <span>Spend millions on advertising</span></div>
+                    </div>
+                    
+                    <div class="text-center mb-9">
+                        <span class="font-extrabold text-2xl text-[#F4A261]">They simply adopted a system.</span>
+                    </div>
+                    
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <div>
+                            <h5 class="font-semibold mb-4 text-[#F4A261]">One system that handles practically everything:</h5>
+                            <ul class="space-y-3 text-sm text-white/90">
+                                <li class="flex gap-3"><i class="fas fa-check text-emerald-400 mt-1"></i> <span>New students apply online — automatically</span></li>
+                                <li class="flex gap-3"><i class="fas fa-check text-emerald-400 mt-1"></i> <span>Parents pay school fees from their phone</span></li>
+                                <li class="flex gap-3"><i class="fas fa-check text-emerald-400 mt-1"></i> <span>Results processed in minutes, not weeks</span></li>
+                                <li class="flex gap-3"><i class="fas fa-check text-emerald-400 mt-1"></i> <span>Accurate digital attendance every day</span></li>
+                                <li class="flex gap-3"><i class="fas fa-check text-emerald-400 mt-1"></i> <span>Parents receive automatic updates</span></li>
+                                <li class="flex gap-3"><i class="fas fa-check text-emerald-400 mt-1"></i> <span>Professional website that runs itself</span></li>
+                            </ul>
+                        </div>
+                        
+                        <div class="pt-1">
+                            <h5 class="font-semibold mb-4 text-[#F4A261]">The results speak for themselves:</h5>
+                            <div class="space-y-4">
+                                <div class="flex items-center gap-3"><i class="fas fa-arrow-trend-up text-emerald-400"></i> <span>More students enrolling</span></div>
+                                <div class="flex items-center gap-3"><i class="fas fa-arrow-trend-up text-emerald-400"></i> <span>More fees collected on time</span></div>
+                                <div class="flex items-center gap-3"><i class="fas fa-arrow-trend-up text-emerald-400"></i> <span>Happier parents who refer others</span></div>
+                                <div class="flex items-center gap-3"><i class="fas fa-arrow-trend-up text-emerald-400"></i> <span>Less stress for you</span></div>
+                                <div class="flex items-center gap-3"><i class="fas fa-arrow-trend-up text-emerald-400"></i> <span>Faster, sustainable growth</span></div>
+                            </div>
+                            
+                            <div class="mt-8 p-5 bg-[#0A2540] border border-white/10 rounded-2xl">
+                                <div class="text-center">
+                                    <div class="text-sm text-white/60">This system costs less than</div>
+                                    <div class="font-extrabold text-3xl mt-1">ONE student's fees for ONE term.</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 4: VIDEO SECTION -->
+    <section id="video" class="max-w-screen-xl mx-auto px-6 py-20">
+        <div class="max-w-4xl mx-auto">
+            <div class="text-center mb-9">
+                <div class="inline px-4 py-1 bg-orange-900/30 text-orange-400 text-sm font-bold tracking-wider rounded-3xl">MUST WATCH</div>
+                <h2 class="section-header text-4xl md:text-5xl mt-4 tracking-tighter">⚠️ Watch This Demo Before All Onboarding Slots Are Taken</h2>
+            </div>
+            
+            <!-- Video Player - Responsive -->
+            <div class="relative aspect-video bg-[#111827] border border-slate-800 rounded-3xl overflow-hidden shadow-2xl premium-shadow">
+                <video 
+                    id="demo-video"
+                    class="w-full h-full object-cover"
+                    controls
+                    playsinline
+                    preload="metadata"
+                    poster="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 630'%3E%3Crect fill='%23111827' width='1200' height='630'/%3E%3Ctext x='50%25' y='45%25' fill='%23F4A261' font-size='48' font-family='Inter' text-anchor='middle' font-weight='700'%3EZubeg SchoolOS%3C/text%3E%3Ctext x='50%25' y='58%25' fill='%2394A3B8' font-size='28' font-family='Inter' text-anchor='middle'%3EClick to play the full demo%3C/text%3E%3C/svg%3E">
+                    <source src="zubeg-demo.mp4" type="video/mp4">
+                    Your browser does not support the video tag.
+                </video>
+                
+                <div class="absolute top-5 right-5 bg-black/70 px-4 py-1.5 rounded-full text-xs flex items-center gap-2 pointer-events-none">
+                    <div class="w-2 h-2 bg-red-500 rounded-full animate-pulse"></div>
+                    <span class="font-medium">2,487 watched today</span>
+                </div>
+            </div>
+            
+            <div class="flex flex-col items-center mt-8">
+                <div class="text-sm text-center text-white/60 max-w-xs">This short video reveals everything you need to know — including the special pricing available only right now.</div>
+                
+                <a href="#pricing" class="mt-6 inline-flex items-center justify-center px-8 py-4 text-sm font-extrabold bg-[#F4A261] hover:bg-[#E89A4E] transition-all text-[#0D1117] rounded-3xl w-full max-w-xs">
+                    <span class="font-black">Who do i contact?</span>
+                </a>
+                
+                <div class="mt-3 text-xs text-center text-orange-400 font-semibold">
+                    ⚠️ Only <span class="font-extrabold">23</span> onboarding slots remain this month
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 5: BENEFITS -->
+    <section id="benefits" class="bg-[#0D1117] py-20 px-6 border-t border-slate-800">
+        <div class="max-w-screen-xl mx-auto">
+            <div class="max-w-2xl mx-auto text-center mb-12">
+                <div class="text-[#F4A261] font-bold tracking-widest text-sm mb-2">TRANSFORMATIONAL RESULTS</div>
+                <h2 class="section-header text-4xl md:text-5xl">Here's What Changes When Your School Adopts This System</h2>
+            </div>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-5">
+                <!-- Benefits -->
+                <div class="benefit-card bg-[#111827] border border-slate-800 p-8 rounded-3xl scroll-animate">
+                    <div class="flex items-center gap-x-3 mb-5">
+                        <div class="text-4xl">📈</div>
+                        <div>
+                            <span class="font-extrabold text-xl">More Admissions</span><br>
+                            <span class="text-sm text-emerald-400">Without spending more on ads</span>
+                        </div>
+                    </div>
+                    <p class="text-sm text-slate-300">Professional website + online admission forms. Parents discover your school, apply online, and choose you.</p>
+                </div>
+                
+                <div class="benefit-card bg-[#111827] border border-slate-800 p-8 rounded-3xl scroll-animate">
+                    <div class="flex items-center gap-x-3 mb-5">
+                        <div class="text-4xl">💰</div>
+                        <div>
+                            <span class="font-extrabold text-xl">Faster Fee Collection</span><br>
+                            <span class="text-sm text-emerald-400">Without chasing parents</span>
+                        </div>
+                    </div>
+                    <p class="text-sm text-slate-300">Online payment integration. Parents pay from their phone. Real-time tracking of who has paid and who hasn't.</p>
+                </div>
+                
+                <div class="benefit-card bg-[#111827] border border-slate-800 p-8 rounded-3xl scroll-animate">
+                    <div class="flex items-center gap-x-3 mb-5">
+                        <div class="text-4xl">📊</div>
+                        <div>
+                            <span class="font-extrabold text-xl">Results in Minutes</span><br>
+                            <span class="text-sm text-emerald-400">Not weeks</span>
+                        </div>
+                    </div>
+                    <p class="text-sm text-slate-300">Automatic calculations, grades, positions, comments. Print-ready results instantly. Parents check online.</p>
+                </div>
+                
+                <div class="benefit-card bg-[#111827] border border-slate-800 p-8 rounded-3xl scroll-animate">
+                    <div class="flex items-center gap-x-3 mb-5">
+                        <div class="text-4xl">✅</div>
+                        <div>
+                            <span class="font-extrabold text-xl">Accurate Attendance</span><br>
+                            <span class="text-sm text-emerald-400">No more paper registers</span>
+                        </div>
+                    </div>
+                    <p class="text-sm text-slate-300">Digital tracking. Automatic reports. No manipulation. Real data at your fingertips.</p>
+                </div>
+                
+                <div class="benefit-card bg-[#111827] border border-slate-800 p-8 rounded-3xl scroll-animate">
+                    <div class="flex items-center gap-x-3 mb-5">
+                        <div class="text-4xl">👨‍👩‍👧‍👦</div>
+                        <div>
+                            <span class="font-extrabold text-xl">Happier Parents</span><br>
+                            <span class="text-sm text-emerald-400">Who trust &amp; recommend you</span>
+                        </div>
+                    </div>
+                    <p class="text-sm text-slate-300">Automated updates. Parents check results, attendance, and communicate directly from their phones.</p>
+                </div>
+                
+                <div class="benefit-card bg-[#111827] border border-slate-800 p-8 rounded-3xl scroll-animate">
+                    <div class="flex items-center gap-x-3 mb-5">
+                        <div class="text-4xl">🏫</div>
+                        <div>
+                            <span class="font-extrabold text-xl">Professional Website</span><br>
+                            <span class="text-sm text-emerald-400">Hosted for 1 full year</span>
+                        </div>
+                    </div>
+                    <p class="text-sm text-slate-300">Beautiful website that builds trust and attracts new parents. Makes your school stand out.</p>
+                </div>
+                
+                <div class="benefit-card bg-[#111827] border border-slate-800 p-8 rounded-3xl scroll-animate">
+                    <div class="flex items-center gap-x-3 mb-5">
+                        <div class="text-4xl">📱</div>
+                        <div>
+                            <span class="font-extrabold text-xl">Manage From Your Phone</span><br>
+                            <span class="text-sm text-emerald-400">Anywhere, anytime</span>
+                        </div>
+                    </div>
+                    <p class="text-sm text-slate-300">See fees, attendance, results, and announcements from your mobile. Full control in your pocket.</p>
+                </div>
+                
+                <div class="benefit-card bg-[#111827] border border-slate-800 p-8 rounded-3xl scroll-animate">
+                    <div class="flex items-center gap-x-3 mb-5">
+                        <div class="text-4xl">🎓</div>
+                        <div>
+                            <span class="font-extrabold text-xl">CBT &amp; E-Learning</span><br>
+                            <span class="text-sm text-emerald-400">21st century ready</span>
+                        </div>
+                    </div>
+                    <p class="text-sm text-slate-300">Run computer-based tests and e-learning portal. Position your school as modern and forward-thinking.</p>
+                </div>
+                
+                <div class="benefit-card bg-[#111827] border border-slate-800 p-8 rounded-3xl scroll-animate">
+                    <div class="flex items-center gap-x-3 mb-5">
+                        <div class="text-4xl">📢</div>
+                        <div>
+                            <span class="font-extrabold text-xl">Automated Announcements</span><br>
+                            <span class="text-sm text-emerald-400">Instant delivery</span>
+                        </div>
+                    </div>
+                    <p class="text-sm text-slate-300">Send messages to all parents with one click. No more lost circulars. Every parent gets the message instantly.</p>
+                </div>
+                
+                <div class="benefit-card bg-[#111827] border border-slate-800 p-8 rounded-3xl scroll-animate">
+                    <div class="flex items-center gap-x-3 mb-5">
+                        <div class="text-4xl">📈</div>
+                        <div>
+                            <span class="font-extrabold text-xl">Analytics Dashboard</span><br>
+                            <span class="text-sm text-emerald-400">Data-driven decisions</span>
+                        </div>
+                    </div>
+                    <p class="text-sm text-slate-300">Real-time insights on enrollment, fees, attendance. Spot problems early and grow confidently.</p>
+                </div>
+            </div>
+            
+            <div class="mt-10 text-center">
+                <a href="https://wa.me/2349051756261?text=Hello%20Zubeg%20Team%2C%20I%27m%20ready%20to%20get%20started%20with%20Zubeg%20SchoolOS" 
+                   target="_blank"
+                   class="inline-flex items-center justify-center px-9 py-4 text-lg font-extrabold bg-[#F4A261] hover:bg-[#E89A4E] text-[#0D1117] rounded-3xl transition-all shadow-lg">
+                    <i class="fab fa-whatsapp mr-3"></i> 
+                    <span>CHAT ON WHATSAPP NOW TO GET STARTED</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 6: SPECIAL OFFER -->
+    <section id="pricing" class="max-w-screen-xl mx-auto px-6 py-20">
+        <div class="max-w-4xl mx-auto">
+            <div class="text-center mb-10">
+                <div class="inline-block px-5 py-1.5 bg-orange-500 text-white text-sm font-bold tracking-wider rounded-3xl mb-4">LIMITED TIME ONLY</div>
+                <h2 class="section-header text-4xl md:text-5xl">🔥 Special Early Adopter Pricing</h2>
+                <p class="text-xl mt-3 text-white/70">Available for a LIMITED TIME Only</p>
+            </div>
+            
+            <div class="bg-[#111827] border border-slate-700 rounded-3xl p-9 md:p-12">
+                <div class="mb-8">
+                    <div class="flex items-baseline justify-between">
+                        <div>
+                            <div class="text-sm font-semibold text-white/60">NORMAL VALUE</div>
+                            <div class="text-5xl font-black line-through text-red-400/70">₦545,000+</div>
+                        </div>
+                        <div class="text-right">
+                            <div class="text-sm font-semibold text-white/60">YOUR PRICE TODAY</div>
+                            <div class="text-6xl font-black text-[#F4A261]">₦150,000</div>
+                            <div class="text-emerald-400 text-sm font-bold">70% OFF</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="border-t border-slate-700 pt-8">
+                    <div class="grid md:grid-cols-2 gap-x-9 gap-y-3 text-sm">
+                        <div class="flex justify-between py-1 border-b border-slate-800"><span>Professional School Website (1 Year)</span> <span class="font-semibold text-white/70">₦120,000</span></div>
+                        <div class="flex justify-between py-1 border-b border-slate-800"><span>Online Admission System</span> <span class="font-semibold text-white/70">₦50,000</span></div>
+                        <div class="flex justify-between py-1 border-b border-slate-800"><span>Result Processing &amp; Portal</span> <span class="font-semibold text-white/70">₦60,000</span></div>
+                        <div class="flex justify-between py-1 border-b border-slate-800"><span>Online Payment Integration</span> <span class="font-semibold text-white/70">₦50,000</span></div>
+                        <div class="flex justify-between py-1 border-b border-slate-800"><span>CBT System</span> <span class="font-semibold text-white/70">₦40,000</span></div>
+                        <div class="flex justify-between py-1 border-b border-slate-800"><span>E-Learning Portal</span> <span class="font-semibold text-white/70">₦50,000</span></div>
+                        <div class="flex justify-between py-1 border-b border-slate-800"><span>Student Information Management</span> <span class="font-semibold text-white/70">₦30,000</span></div>
+                        <div class="flex justify-between py-1 border-b border-slate-800"><span>Attendance Monitoring</span> <span class="font-semibold text-white/70">₦25,000</span></div>
+                        <div class="flex justify-between py-1 border-b border-slate-800"><span>School Fees Management</span> <span class="font-semibold text-white/70">₦30,000</span></div>
+                        <div class="flex justify-between py-1 border-b border-slate-800"><span>Parent Engagement Tools</span> <span class="font-semibold text-white/70">₦25,000</span></div>
+                        <div class="flex justify-between py-1 border-b border-slate-800"><span>Analytics Dashboard</span> <span class="font-semibold text-white/70">₦20,000</span></div>
+                        <div class="flex justify-between py-1 border-b border-slate-800"><span>Mobile App Management</span> <span class="font-semibold text-white/70">₦30,000</span></div>
+                        <div class="flex justify-between py-1 border-b border-slate-800"><span>Automated Announcements</span> <span class="font-semibold text-white/70">₦15,000</span></div>
+                        
+                        <div class="md:col-span-2 flex justify-between pt-4 text-lg font-extrabold">
+                            <span>TOTAL VALUE</span> 
+                            <span class="line-through text-red-400">₦545,000</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="mt-8 text-center">
+                    <a href="https://wa.me/2349051756261?text=Hi%20Zubeg%20Team!%20I%20want%20to%20claim%20the%20₦150%2C000%20early%20adopter%20pricing%20for%20Zubeg%20SchoolOS%20now." 
+                       target="_blank"
+                       class="cta-button flex items-center justify-center gap-x-3 w-full md:w-auto mx-auto px-11 py-4 text-xl font-extrabold bg-gradient-to-r from-[#F4A261] to-[#E89A4E] hover:brightness-110 text-[#0D1117] rounded-3xl transition-all">
+                        <i class="fab fa-whatsapp text-2xl"></i> 
+                        <span>YES! I WANT THIS — CHAT ON WHATSAPP NOW</span>
+                    </a>
+                    
+                    <div class="mt-4 text-xs text-center text-emerald-400 font-medium">
+                        Mission: 1,000 schools on the platform by end of 2026
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 7: SCARCITY -->
+    <section class="max-w-screen-xl mx-auto px-6 py-16 border-t border-slate-800">
+        <div class="max-w-3xl mx-auto text-center">
+            <h2 class="section-header text-3xl md:text-4xl tracking-tighter">⚠️ Why You Must Act NOW — Not Tomorrow</h2>
+            
+            <div class="mt-10 grid md:grid-cols-2 gap-5 text-left">
+                <div class="bg-[#111827] border border-orange-900/30 p-6 rounded-3xl">
+                    <div class="font-bold flex items-center gap-3 text-orange-400"><i class="fas fa-clock"></i> <span>Limited Onboarding Slots</span></div>
+                    <p class="mt-3 text-sm text-white/80">Our team can only onboard a limited number of schools per month. Each school gets personalized setup. Once full, you wait — and the price increases.</p>
+                </div>
+                <div class="bg-[#111827] border border-orange-900/30 p-6 rounded-3xl">
+                    <div class="font-bold flex items-center gap-3 text-orange-400"><i class="fas fa-tags"></i> <span>Early Adopter Pricing Ends Soon</span></div>
+                    <p class="mt-3 text-sm text-white/80">The ₦150,000 price is a launch promotion. We've already extended the deadline twice. The next increase will be significant.</p>
+                </div>
+                <div class="bg-[#111827] border border-orange-900/30 p-6 rounded-3xl">
+                    <div class="font-bold flex items-center gap-3 text-orange-400"><i class="fas fa-users"></i> <span>Your Competitors Aren't Waiting</span></div>
+                    <p class="mt-3 text-sm text-white/80">While you think about it, other schools are signing up. When they go digital and you don't, parents will notice.</p>
+                </div>
+                <div class="bg-[#111827] border border-orange-900/30 p-6 rounded-3xl">
+                    <div class="font-bold flex items-center gap-3 text-orange-400"><i class="fas fa-chart-line"></i> <span>Every Day Costs You Money</span></div>
+                    <p class="mt-3 text-sm text-white/80">Lost admissions. Unpaid fees. Frustrated parents. Overwhelmed teachers. Missed growth opportunities.</p>
+                </div>
+            </div>
+            
+            <!-- Countdown Timer -->
+            <div class="mt-10 max-w-md mx-auto">
+                <div class="text-xs font-bold tracking-widest text-center text-orange-400 mb-3">PROMOTION ENDS IN</div>
+                <div id="countdown" class="flex justify-center gap-x-4 text-center">
+                    <div class="px-5 py-3 bg-[#111827] border border-orange-900/30 rounded-2xl">
+                        <div id="days" class="text-4xl font-black">03</div>
+                        <div class="text-xs text-white/50 mt-1">DAYS</div>
+                    </div>
+                    <div class="px-5 py-3 bg-[#111827] border border-orange-900/30 rounded-2xl">
+                        <div id="hours" class="text-4xl font-black">17</div>
+                        <div class="text-xs text-white/50 mt-1">HOURS</div>
+                    </div>
+                    <div class="px-5 py-3 bg-[#111827] border border-orange-900/30 rounded-2xl">
+                        <div id="minutes" class="text-4xl font-black">42</div>
+                        <div class="text-xs text-white/50 mt-1">MINUTES</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="mt-8">
+                <a href="https://wa.me/2349051756261?text=Hi%20Zubeg%20Team%2C%20I%20want%20to%20secure%20my%20slot%20immediately%20before%20the%20timer%20runs%20out." 
+                   target="_blank"
+                   class="cta-button inline-flex items-center gap-x-3 px-10 py-[17px] text-lg font-extrabold bg-gradient-to-r from-orange-500 to-amber-600 hover:brightness-110 transition-all text-white rounded-3xl shadow-xl">
+                    <span>🚨 SECURE YOUR SLOT NOW — WHATSAPP</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 8: TESTIMONIALS -->
+    <section id="testimonials" class="max-w-screen-xl mx-auto px-6 py-20 bg-[#0A2540]">
+        <div class="max-w-3xl mx-auto text-center mb-12">
+            <h2 class="section-header text-4xl md:text-5xl">Don't Take Our Word For It</h2>
+            <p class="text-xl text-white/70 mt-3">Hear from school owners like you</p>
+        </div>
+        
+        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6 max-w-[1140px] mx-auto">
+            <!-- Testimonials -->
+            <div class="testimonial-card bg-white/5 border border-white/10 p-7 rounded-3xl">
+                <div class="flex text-amber-400 mb-4">
+                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                </div>
+                <p class="italic">"Before this system, I was processing results for 3 weeks every term. Now it takes me less than 2 days. Parents are impressed. I've gotten 15 new admissions just because of the school website alone."</p>
+                <div class="mt-6 text-sm">
+                    <div class="font-bold">Mrs. Adeyemi</div>
+                    <div class="text-white/60">Proprietress, Grace International Academy, Lagos</div>
+                </div>
+            </div>
+            
+            <div class="testimonial-card bg-white/5 border border-white/10 p-7 rounded-3xl">
+                <div class="flex text-amber-400 mb-4">
+                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                </div>
+                <p class="italic">"I was skeptical at first. I thought, 'Another tech thing that won't work.' But the team set everything up for me within 48 hours. My teachers learned it in one day. Now parents pay fees online and I can see everything from my phone."</p>
+                <div class="mt-6 text-sm">
+                    <div class="font-bold">Mr. Okonkwo</div>
+                    <div class="text-white/60">Proprietor, Bright Future Schools, Enugu</div>
+                </div>
+            </div>
+            
+            <div class="testimonial-card bg-white/5 border border-white/10 p-7 rounded-3xl">
+                <div class="flex text-amber-400 mb-4">
+                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                </div>
+                <p class="italic">"The biggest change for us was parent satisfaction. Complaints dropped to almost zero. Parents are now our biggest marketers."</p>
+                <div class="mt-6 text-sm">
+                    <div class="font-bold">Pastor &amp; Mrs. Ibrahim</div>
+                    <div class="text-white/60">Founders, Destiny Builders Academy, Abuja</div>
+                </div>
+            </div>
+            
+            <div class="testimonial-card bg-white/5 border border-white/10 p-7 rounded-3xl">
+                <div class="flex text-amber-400 mb-4">
+                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                </div>
+                <p class="italic">"I run 3 schools. Managing them was a nightmare. Now I sit in one location and manage all 3 from my phone. This system is not a luxury. For serious school owners, it is a necessity."</p>
+                <div class="mt-6 text-sm">
+                    <div class="font-bold">Chief Mrs. Okafor</div>
+                    <div class="text-white/60">Proprietress, Royal Crown Group of Schools, Port Harcourt</div>
+                </div>
+            </div>
+            
+            <div class="testimonial-card bg-white/5 border border-white/10 p-7 rounded-3xl">
+                <div class="flex text-amber-400 mb-4">
+                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                </div>
+                <p class="italic">"We were losing students to a newer school nearby. When we got our school website and online portal, parents started seeing us differently. We gained back 22 students in one term."</p>
+                <div class="mt-6 text-sm">
+                    <div class="font-bold">Mr. Adamu</div>
+                    <div class="text-white/60">Principal, New Dawn Academy, Kaduna</div>
+                </div>
+            </div>
+            
+            <div class="testimonial-card bg-white/5 border border-white/10 p-7 rounded-3xl">
+                <div class="flex text-amber-400 mb-4">
+                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                </div>
+                <p class="italic">"Collecting school fees was my biggest headache. Now, with online payments, I can see who has paid and who hasn't — in real time. My collections improved by over 40% in the first term."</p>
+                <div class="mt-6 text-sm">
+                    <div class="font-bold">Mrs. Bakare</div>
+                    <div class="text-white/60">Proprietress, Sunshine Nursery &amp; Primary School, Ibadan</div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="text-center mt-10">
+            <a href="https://wa.me/2349051756261?text=Hello%20Zubeg%20Team%2C%20I%27d%20like%20to%20join%20the%20300%2B%20schools%20already%20using%20your%20system." 
+               target="_blank"
+               class="inline-flex items-center gap-x-3 px-9 py-4 text-lg font-extrabold border border-white/50 hover:bg-white/10 transition-colors rounded-3xl">
+                <span>JOIN 300+ SCHOOLS — CHAT ON WHATSAPP</span>
+            </a>
+        </div>
+    </section>
+
+    <!-- SECTION 9: FAQ -->
+    <section class="max-w-screen-xl mx-auto px-6 py-20">
+        <div class="max-w-3xl mx-auto">
+            <div class="text-center mb-10">
+                <h2 class="section-header text-4xl">Got Questions? We've Got Answers.</h2>
+            </div>
+            
+            <div class="space-y-3">
+                <!-- FAQ Items -->
+                <div class="faq-item border border-slate-800 rounded-3xl overflow-hidden">
+                    <button onclick="toggleFAQ(this)" class="faq-question w-full flex items-center justify-between px-7 py-6 text-left font-semibold text-lg bg-[#111827]">
+                        <span>I'm not a tech person. Will I be able to use this?</span>
+                        <i class="fas fa-chevron-down transition-transform"></i>
+                    </button>
+                    <div class="faq-answer px-7 pb-7 text-white/80 hidden">Absolutely! This system was designed specifically for school owners who are NOT tech experts. If you can use WhatsApp, you can use this. Everything is simple, clear, and easy. Plus, our team sets everything up for you and trains your staff.</div>
+                </div>
+                
+                <div class="faq-item border border-slate-800 rounded-3xl overflow-hidden">
+                    <button onclick="toggleFAQ(this)" class="faq-question w-full flex items-center justify-between px-7 py-6 text-left font-semibold text-lg bg-[#111827]">
+                        <span>How long does it take to set up?</span>
+                        <i class="fas fa-chevron-down transition-transform"></i>
+                    </button>
+                    <div class="faq-answer px-7 pb-7 text-white/80 hidden">Most schools are fully set up within 48 hours. Our implementation team handles the heavy lifting. You just provide the information about your school, and we do the rest.</div>
+                </div>
+                
+                <div class="faq-item border border-slate-800 rounded-3xl overflow-hidden">
+                    <button onclick="toggleFAQ(this)" class="faq-question w-full flex items-center justify-between px-7 py-6 text-left font-semibold text-lg bg-[#111827]">
+                        <span>What if my school is small? Is this only for big schools?</span>
+                        <i class="fas fa-chevron-down transition-transform"></i>
+                    </button>
+                    <div class="faq-answer px-7 pb-7 text-white/80 hidden">Not at all. Whether you have 50 students or 5,000, this system works. In fact, small schools benefit the MOST because it makes you look and operate like a much bigger, more established institution.</div>
+                </div>
+                
+                <div class="faq-item border border-slate-800 rounded-3xl overflow-hidden">
+                    <button onclick="toggleFAQ(this)" class="faq-question w-full flex items-center justify-between px-7 py-6 text-left font-semibold text-lg bg-[#111827]">
+                        <span>₦150,000 is a lot of money. Is it really worth it?</span>
+                        <i class="fas fa-chevron-down transition-transform"></i>
+                    </button>
+                    <div class="faq-answer px-7 pb-7 text-white/80 hidden">Let's put it in perspective. If this system helps you gain just 3% extra students next term, that's easily ₦200,000 to ₦500,000 in fees. That's 2x to 3x your investment returned in ONE term. And that's just from admissions.</div>
+                </div>
+                
+                <div class="faq-item border border-slate-800 rounded-3xl overflow-hidden">
+                    <button onclick="toggleFAQ(this)" class="faq-question w-full flex items-center justify-between px-7 py-6 text-left font-semibold text-lg bg-[#111827]">
+                        <span>Is this a one-time payment or a subscription?</span>
+                        <i class="fas fa-chevron-down transition-transform"></i>
+                    </button>
+                    <div class="faq-answer px-7 pb-7 text-white/80 hidden">The ₦150,000 covers your complete setup and access. Your school website is hosted for one full year. Ongoing costs (which are minimal) will be discussed during your demo.</div>
+                </div>
+                
+                <div class="faq-item border border-slate-800 rounded-3xl overflow-hidden">
+                    <button onclick="toggleFAQ(this)" class="faq-question w-full flex items-center justify-between px-7 py-6 text-left font-semibold text-lg bg-[#111827]">
+                        <span>Will my teachers need training?</span>
+                        <i class="fas fa-chevron-down transition-transform"></i>
+                    </button>
+                    <div class="faq-answer px-7 pb-7 text-white/80 hidden">Yes, and we provide it. Training is simple and usually takes just a few hours. Most teachers pick it up immediately because the system is designed to be intuitive.</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 10: FINAL CTA -->
+    <section class="max-w-screen-xl mx-auto px-6 py-16 border-t border-slate-800">
+        <div class="max-w-4xl mx-auto text-center">
+            <h2 class="text-4xl md:text-5xl font-extrabold tracking-tighter">You've Read This Far.<br>You Already Know Your School Needs This.</h2>
+            
+            <div class="max-w-2xl mx-auto mt-8">
+                <div class="text-xl text-white/70">You have two choices right now.</div>
+                
+                <div class="mt-9 grid md:grid-cols-2 gap-6">
+                    <div class="p-7 bg-red-900/10 border border-red-900/30 rounded-3xl text-left">
+                        <div class="font-extrabold text-red-400">CHOICE 1:</div>
+                        <div class="mt-3">Close this page. Go back to the manual processes. The late results. The uncollected fees. The frustrated parents. The students leaving. The stress. Nothing changes.</div>
+                    </div>
+                    
+                    <div class="p-7 bg-emerald-900/10 border border-emerald-900/30 rounded-3xl text-left">
+                        <div class="font-extrabold text-emerald-400">CHOICE 2:</div>
+                        <div class="mt-3">Click the button below. Chat with our team on WhatsApp. Watch the demo. Ask your questions. And take the step that could transform your school — starting this week.</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="mt-10">
+                <div class="inline-block text-sm font-semibold px-4 py-1 bg-white/10 rounded-full mb-4">300 schools have already made Choice 2</div>
+                
+                <a href="https://wa.me/2349051756261?text=Hello%20Zubeg%20Team%2C%20I%27ve%20read%20the%20page%20and%20I%27m%20ready%20to%20secure%20my%20early%20adopter%20slot%20for%20₦150%2C000." 
+                   target="_blank"
+                   class="cta-button group flex items-center justify-center gap-x-4 mx-auto px-14 py-5 text-xl font-extrabold bg-[#F4A261] hover:bg-[#E89A4E] text-[#0D1117] rounded-3xl shadow-2xl transition-all">
+                    <span>💬 CHAT ON WHATSAPP NOW — SECURE YOUR SLOT</span>
+                </a>
+                
+                <div class="mt-4 text-xs text-white/50">Click the button above to chat with our team. No pressure. No commitment. Just a conversation that could change your school forever.</div>
+            </div>
+            
+            <!-- Final Offer Recap -->
+            <div class="mt-16 bg-[#111827] border border-slate-700 p-8 rounded-3xl max-w-2xl mx-auto">
+                <div class="text-sm font-bold text-center mb-4">THE OFFER — ONE LAST TIME</div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-x-5 gap-y-1 text-left text-sm">
+                    <div class="flex items-center gap-2"><i class="fas fa-check text-emerald-400"></i> Professional School Website</div>
+                    <div class="flex items-center gap-2"><i class="fas fa-check text-emerald-400"></i> Online Admission System</div>
+                    <div class="flex items-center gap-2"><i class="fas fa-check text-emerald-400"></i> Result Processing &amp; Online Checking</div>
+                    <div class="flex items-center gap-2"><i class="fas fa-check text-emerald-400"></i> Online Payment Integration</div>
+                    <div class="flex items-center gap-2"><i class="fas fa-check text-emerald-400"></i> CBT System + E-Learning Portal</div>
+                    <div class="flex items-center gap-2"><i class="fas fa-check text-emerald-400"></i> Attendance &amp; Fees Management</div>
+                    <div class="flex items-center gap-2"><i class="fas fa-check text-emerald-400"></i> Parent Engagement Tools</div>
+                    <div class="flex items-center gap-2"><i class="fas fa-check text-emerald-400"></i> Analytics Dashboard + Mobile App</div>
+                </div>
+                <div class="mt-6 pt-6 border-t border-slate-700 flex justify-center items-baseline gap-3 text-center">
+                    <div>
+                        <span class="text-xs">Total Value:</span><br>
+                        <span class="line-through text-red-400">₦545,000+</span>
+                    </div>
+                    <div>
+                        <span class="text-xs">YOUR PRICE TODAY:</span><br>
+                        <span class="text-[#F4A261] text-4xl font-black">₦150,000</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="bg-black border-t border-slate-800 py-10 px-6">
+        <div class="max-w-screen-xl mx-auto">
+            <div class="flex flex-col md:flex-row items-center justify-between gap-y-5 text-sm">
+                <div class="flex items-center gap-x-3">
+                    <div class="flex items-center gap-x-3">
+                        <div class="w-8 h-8 bg-[#0A2540] rounded-2xl flex items-center justify-center">
+                            <span class="text-white font-black text-xl">Z</span>
+                        </div>
+                        <span class="font-bold text-lg">Zubeg Ideal Tech Hub</span>
+                    </div>
+                </div>
+                
+                <div class="flex items-center gap-x-8 text-white/70 text-sm">
+                    <div>
+                        <a href="https://wa.me/2349051756261" class="flex items-center gap-x-2 hover:text-white">
+                            <i class="fab fa-whatsapp"></i>
+                            <span>+234 905 175 6261</span>
+                        </a>
+                    </div>
+                    <div>© 2025 Zubeg Ideal Tech Hub. All Rights Reserved.</div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Video Modal -->
+    <div id="video-modal" onclick="hideVideoModal()" class="hidden fixed inset-0 bg-black/90 z-[100] flex items-center justify-center p-4">
+        <div onclick="event.stopImmediatePropagation()" class="max-w-4xl w-full bg-[#0D1117] rounded-3xl overflow-hidden border border-slate-800">
+            <div class="px-8 py-5 flex justify-between items-center border-b border-slate-800">
+                <div class="font-extrabold text-xl">Zubeg SchoolOS Demo</div>
+                <button onclick="hideVideoModal()" class="text-3xl text-white/60 hover:text-white">&times;</button>
+            </div>
+            <div class="aspect-video bg-black flex items-center justify-center">
+                <div class="text-center">
+                    <div class="text-7xl mb-6 text-white/30"><i class="fas fa-play-circle"></i></div>
+                    <div class="font-bold text-2xl">Demo Video</div>
+                    <p class="text-white/60 mt-1">This would be the actual demo video showing the full platform walkthrough.</p>
+                    <div class="text-xs text-emerald-400 mt-8">In a real implementation, this would be an embedded video (YouTube/Vimeo)</div>
+                </div>
+            </div>
+            <div class="p-8 text-center border-t border-slate-800">
+                <button onclick="hideVideoModal()" class="px-9 py-3 text-sm font-bold bg-white text-[#0D1117] rounded-3xl">CLOSE VIDEO</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        // Tailwind Script
+        function initializeTailwind() {
+            document.documentElement.style.setProperty('--accent-gold', '#F4A261');
+        }
+        
+        // Navbar scroll effect
+        function initNavbar() {
+            const navbar = document.getElementById('navbar');
+            
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 20) {
+                    navbar.classList.add('nav-scrolled', 'shadow-xl');
+                } else {
+                    navbar.classList.remove('nav-scrolled', 'shadow-xl');
+                }
+            });
+        }
+        
+        // Scroll animations (inspired by logartis.info smooth reveal style)
+        function initScrollAnimations() {
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                        
+                        // Stagger children if needed
+                        if (entry.target.classList.contains('scroll-animate')) {
+                            const children = entry.target.querySelectorAll('.scroll-animate');
+                            children.forEach((child, index) => {
+                                setTimeout(() => {
+                                    child.classList.add('visible');
+                                }, index * 120);
+                            });
+                        }
+                    }
+                });
+            }, {
+                threshold: 0.15,
+                rootMargin: "0px 0px -40px 0px"
+            });
+            
+            document.querySelectorAll('.scroll-animate, .pain-card, .benefit-card').forEach(el => {
+                observer.observe(el);
+            });
+            
+            // Initial visible for hero elements
+            setTimeout(() => {
+                document.querySelectorAll('.scroll-animate').forEach((el, i) => {
+                    if (el.getBoundingClientRect().top < window.innerHeight) {
+                        el.classList.add('visible');
+                    }
+                });
+            }, 600);
+        }
+        
+        // Countdown Timer
+        function initCountdown() {
+            const countdownEl = document.getElementById('countdown');
+            if (!countdownEl) return;
+            
+            // Set end date: 72 hours from now
+            const endDate = new Date();
+            endDate.setHours(endDate.getHours() + 72);
+            
+            function updateCountdown() {
+                const now = new Date().getTime();
+                const distance = endDate.getTime() - now;
+                
+                if (distance < 0) {
+                    countdownEl.innerHTML = `<div class="px-5 py-3 bg-red-900/20 text-red-400 rounded-2xl text-center font-bold">Offer has ended</div>`;
+                    return;
+                }
+                
+                const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+                const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+                
+                document.getElementById('days').innerHTML = days.toString().padStart(2, '0');
+                document.getElementById('hours').innerHTML = hours.toString().padStart(2, '0');
+                document.getElementById('minutes').innerHTML = minutes.toString().padStart(2, '0');
+            }
+            
+            updateCountdown();
+            setInterval(updateCountdown, 30000);
+        }
+        
+        // Video Modal
+        let videoModalOpen = false;
+        
+        function showVideoModal() {
+            const modal = document.getElementById('video-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            videoModalOpen = true;
+        }
+        
+        function hideVideoModal() {
+            const modal = document.getElementById('video-modal');
+            modal.classList.remove('flex');
+            modal.classList.add('hidden');
+            videoModalOpen = false;
+        }
+        
+        // FAQ Accordion
+        function toggleFAQ(element) {
+            const answer = element.nextElementSibling;
+            const icon = element.querySelector('i');
+            
+            if (answer.classList.contains('hidden')) {
+                // Close all others
+                document.querySelectorAll('.faq-answer').forEach(ans => {
+                    if (ans !== answer) {
+                        ans.classList.add('hidden');
+                        const q = ans.previousElementSibling;
+                        if (q) q.querySelector('i').classList.remove('fa-chevron-up');
+                        if (q) q.querySelector('i').classList.add('fa-chevron-down');
+                    }
+                });
+                
+                answer.classList.remove('hidden');
+                icon.classList.remove('fa-chevron-down');
+                icon.classList.add('fa-chevron-up');
+            } else {
+                answer.classList.add('hidden');
+                icon.classList.remove('fa-chevron-up');
+                icon.classList.add('fa-chevron-down');
+            }
+        }
+        
+        // Slots remaining animation (inspired by logartis.info micro-animations)
+        function initSlotsCounter() {
+            const slotsEl = document.getElementById('slots-remaining');
+            if (!slotsEl) return;
+            
+            let count = 17;
+            slotsEl.textContent = count;
+            
+            // Randomly decrease occasionally
+            setInterval(() => {
+                if (count > 8 && Math.random() > 0.7) {
+                    count--;
+                    slotsEl.style.transition = 'all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1)';
+                    slotsEl.style.transform = 'scale(1.3)';
+                    slotsEl.textContent = count;
+                    
+                    setTimeout(() => {
+                        slotsEl.style.transform = 'scale(1)';
+                    }, 400);
+                }
+            }, 48000);
+        }
+        
+        // Smooth scrolling for nav links
+        function initSmoothScroll() {
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function(e) {
+                    const target = document.querySelector(this.getAttribute('href'));
+                    if (target) {
+                        e.preventDefault();
+                        target.scrollIntoView({
+                            behavior: 'smooth',
+                            block: 'start'
+                        });
+                    }
+                });
+            });
+        }
+        
+        // Keyboard escape for modal
+        function initKeyboardListeners() {
+            document.addEventListener('keydown', function(e) {
+                if (e.key === "Escape") {
+                    const modal = document.getElementById('video-modal');
+                    if (!modal.classList.contains('hidden')) {
+                        hideVideoModal();
+                    }
+                }
+            });
+        }
+        
+        // Main initialization
+        function initializePage() {
+            initializeTailwind();
+            initNavbar();
+            initScrollAnimations();
+            initCountdown();
+            initSlotsCounter();
+            initSmoothScroll();
+            initKeyboardListeners();
+            
+            // Make sure pain cards have stagger class
+            const painCards = document.querySelectorAll('#pains .pain-card');
+            painCards.forEach((card, index) => {
+                card.style.transitionDelay = `${index * 70}ms`;
+            });
+            
+            // Bonus: Auto-show one testimonial highlight (logartis inspired subtle animation)
+            setTimeout(() => {
+                const testimonials = document.querySelectorAll('.testimonial-card');
+                if (testimonials.length > 0) {
+                    testimonials[0].style.boxShadow = '0 0 0 3px rgba(244, 162, 97, 0.15)';
+                    setTimeout(() => {
+                        if (testimonials[0]) testimonials[0].style.boxShadow = 'none';
+                    }, 1700);
+                }
+            }, 4500);
+            
+            // Easter egg: clicking logo scrolls to top
+            const logo = document.querySelector('.flex.items-center.gap-x-3');
+            if (logo) {
+                logo.style.cursor = 'pointer';
+                logo.addEventListener('click', () => {
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                });
+            }
+            
+            console.log('%c[Zubeg] High-converting landing page initialized successfully.', 'color:#64748b');
+        }
+        
+        // Boot the page
+        window.onload = function() {
+            initializePage();
+        }
+        
+        // Bonus: Make sure the page feels premium on mobile
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a0d5d2f5c939c799',t:'MTc4MTczODgzNw=='};var a=document.createElement('script');a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
